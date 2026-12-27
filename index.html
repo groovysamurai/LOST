@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOST: The Island</title>
+<style>
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlowcondensed-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlowcondensed-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlowcondensed-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/ibmplexmono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/ibmplexmono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/ibmplexmono-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{
+  --bg:#081711; --surface:#152a1e; --surface2:#1e3a29; --text:#f2ecd9; --dim:#b3c1a5;
+  --border:#33563f; --accent:#e8813a; --on-accent:#221003; --accent2:#37a99d; --ocean:#1d6f79;
+  --brown:#8a5a33; --cream:#f5edd8; --sand:#eedcae; --gold:#f0b23e;
+  --good:#7fb069; --bad:#e0655a; --radius:12px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:14px;line-height:1.55;color:var(--text);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -5%, rgba(55,169,157,.30), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 95% 0%, rgba(232,129,58,.12), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 0% 20%, rgba(29,111,121,.16), transparent 70%),
+    linear-gradient(180deg,#0b2115 0%, #081711 42%, #060f0a 100%);
+  background-attachment:fixed; background-color:#081711;
+}
+.fd{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+.mono{font-family:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace}
+h1,h2,h3,h4,h5,h6{white-space:normal;overflow:visible;text-wrap:balance;font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:var(--sand);margin:0}
+button{font:inherit;cursor:pointer}
+a{color:var(--accent2)}
+/* ---------- DHARMA header ---------- */
+.dharma-header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border);
+  background:linear-gradient(102deg, rgba(9,30,19,.97) 0%, rgba(12,42,32,.97) 52%, rgba(15,55,50,.97) 100%);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hd-in{max-width:1152px;margin:0 auto;padding:10px 12px 0}
+.hd-row{display:flex;align-items:center;gap:10px;padding-bottom:8px}
+.hd-logo{flex:0 0 auto;line-height:0}
+.hd-word{line-height:1.25}
+.hd-word .w1{font-family:"IBM Plex Mono",Menlo,monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream)}
+.hd-word .w2{font-family:"IBM Plex Mono",Menlo,monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.hd-numbers{margin-left:auto;font-family:"IBM Plex Mono",Menlo,monospace;font-size:11px;letter-spacing:.2em;color:var(--accent);white-space:nowrap}
+@media(max-width:639px){.hd-numbers{display:none}}
+#nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+#nav::-webkit-scrollbar{display:none}
+#nav button{flex:0 0 auto;background:none;border:0;border-radius:8px;padding:6px 12px;
+  font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:18px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--dim);white-space:nowrap}
+#nav button:hover{color:var(--sand)}
+#nav button.active{background:var(--accent);color:var(--on-accent)}
+.dharma-stripes{height:5px;background:linear-gradient(90deg,#e8813a 0 34%,#f0b23e 34% 55%,#8a5a33 55% 78%,#f5edd8 78% 100%)}
+/* ---------- layout ---------- */
+main{max-width:1152px;margin:0 auto;padding:20px 12px 56px;width:100%}
+@media(min-width:640px){main{padding:24px 16px 64px}}
+footer{max-width:1152px;margin:0 auto;padding:0 12px 26px}
+footer .fin{border-top:1px solid var(--border);padding-top:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+  font-family:"IBM Plex Mono",Menlo,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+footer .fin .nums{margin-left:auto;color:var(--accent)}
+footer .stripes{height:5px;opacity:.7;margin-bottom:12px;background:linear-gradient(90deg,#e8813a 0 34%,#f0b23e 34% 55%,#8a5a33 55% 78%,#f5edd8 78% 100%)}
+/* ---------- SectionHead ---------- */
+.shead{display:flex;gap:12px;margin:26px 0 16px}
+.shead:first-child{margin-top:2px}
+.shead .bar{flex:0 0 5px;border-radius:3px;background:linear-gradient(180deg,#e8813a 0 34%,#f0b23e 34% 55%,#8a5a33 55% 78%,#f5edd8 78% 100%)}
+.shead .kick{font-family:"IBM Plex Mono",Menlo,monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.shead h2{font-size:clamp(23px,4vw + 9px,30px);font-weight:600;letter-spacing:.04em;line-height:1.1}
+.shead .intro{color:var(--dim);font-size:14px;max-width:42rem;margin-top:4px}
+/* ---------- generic ---------- */
+.lede{color:var(--dim);max-width:70ch}
+.meta{color:var(--dim);font-size:12px}
+.mmeta{font-family:"IBM Plex Mono",Menlo,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin:14px 0}
+.badge{display:inline-block;background:var(--surface2);border:1px solid var(--border);color:var(--sand);border-radius:999px;padding:2px 9px;
+  font-family:"IBM Plex Mono",Menlo,monospace;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-right:6px}
+.badge.orange{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:8px 18px;
+  font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{background:var(--surface);border:1px solid var(--border);color:var(--dim);border-radius:999px;padding:6px 14px;
+  font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:.05em}
+.chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+input[type=search],select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font:inherit}
+input[type=search]{min-width:240px;flex:1}
+.hidden{display:none!important}
+blockquote{border-left:3px solid var(--accent);margin:12px 0;padding:4px 14px;font-style:italic}
+ul.clean{margin:8px 0;padding-left:20px}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:6px 16px;margin:14px 0}
+.kv dt{color:var(--dim);font-weight:600}.kv dd{margin:0}
+@media(max-width:640px){.kv{grid-template-columns:1fr}}
+.spoiler-gate{border:1.5px dashed var(--accent);border-radius:12px;padding:14px 16px;margin-top:12px;background:rgba(232,129,58,.05)}
+.detail-hero{width:100%;max-height:52vh;object-fit:cover;object-position:top;border-radius:16px;display:block;background:#0a1a0e}
+/* ---------- hero (Home) ---------- */
+.hero{position:relative;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface)}
+.hero .imgwrap{position:relative}
+.hero img{width:100%;height:46vh;min-height:288px;object-fit:cover;object-position:top;display:block;background:#0a1a0e}
+.hero .grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0 1px, transparent 1px 3px)}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%, rgba(13,43,33,.40) 68%, #081711 100%)}
+.hero .ovl{position:absolute;left:0;right:0;bottom:0;padding:20px}
+@media(min-width:640px){.hero .ovl{padding:28px}}
+.hero .kick{font-family:"IBM Plex Mono",Menlo,monospace;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#ffb27a}
+.hero h1{font-size:clamp(40px,7vw + 10px,72px);font-weight:700;line-height:1;letter-spacing:.18em;color:#fff;text-transform:uppercase;margin:4px 0 6px}
+.hero .nums{font-family:"IBM Plex Mono",Menlo,monospace;font-size:14px;letter-spacing:.3em;color:#ffd9ae}
+.hero .intro{max-width:36rem;font-size:14px;color:#e8e2d2;margin:8px 0 12px}
+.hero .pill{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 12px;
+  font-family:"IBM Plex Mono",Menlo,monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+/* ---------- home blocks ---------- */
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.statgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.statgrid{grid-template-columns:repeat(6,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.stat .lab{font-family:"IBM Plex Mono",Menlo,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.stat .val{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--sand);margin-top:2px}
+.whygrid{display:grid;gap:12px}
+@media(min-width:768px){.whygrid{grid-template-columns:repeat(3,1fr)}}
+.why{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.why h3{font-size:20px;font-weight:600;letter-spacing:.04em}
+.why p{color:var(--dim);font-size:14px;margin:8px 0 0}
+.stgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.stgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.stgrid{grid-template-columns:repeat(4,1fr)}}
+.stcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:left;color:var(--text);padding:0;width:100%}
+.stcard:hover{border-color:var(--accent)}
+.stcard img{width:100%;height:112px;object-fit:cover;object-position:top;display:block;background:#0a1a0e}
+@media(min-width:640px){.stcard img{height:128px}}
+.stcard .pad{padding:10px 12px 12px}
+.stcard .lab{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--sand)}
+.stcard .sub{font-size:12px;color:var(--dim)}
+.boarding{background:#fdfdf8;border:1px solid var(--border);border-radius:12px;overflow:hidden;color:#20303a}
+.boarding .bh{background:#1b4f72;color:#fff;font-family:"IBM Plex Mono",Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:8px 12px}
+.boarding .bb{padding:10px 12px 12px}
+.boarding .route{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:26px;font-weight:700;letter-spacing:.06em;color:#1b4f72}
+.boarding .det{font-family:"IBM Plex Mono",Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4a5a63;margin-top:2px}
+.boarding .bnums{font-family:"IBM Plex Mono",Menlo,monospace;font-size:12px;letter-spacing:.24em;color:#b3541e;margin-top:6px}
+.fact-banner{background:linear-gradient(135deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-top:26px}
+/* ---------- episode cards ---------- */
+.epstack{display:flex;flex-direction:column;gap:16px}
+.epcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;text-align:left;color:var(--text);padding:0;width:100%}
+.epcard:hover{border-color:var(--accent)}
+@media(min-width:768px){.epcard{display:flex;flex-direction:row}.epcard .epimg{flex:0 0 40%;position:relative}.epcard .epimg img{position:absolute;inset:0;height:100%}}
+.epimg{position:relative}
+.epimg img{width:100%;height:208px;object-fit:cover;display:block;background:#0a1a0e}
+.epbody{flex:1;padding:16px 20px;min-width:0}
+.epbody h3{font-size:clamp(23px,4vw + 9px,30px);font-weight:600;letter-spacing:.03em;line-height:1.05}
+.rankbadge{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);
+  font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center;z-index:2}
+.sechip{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.7);color:#ffd9ae;border-radius:6px;padding:3px 8px;z-index:2;
+  font-family:"IBM Plex Mono",Menlo,monospace;font-size:11px;letter-spacing:.1em}
+/* ---------- character grid + dossier ---------- */
+.chargrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:1024px){.chargrid{grid-template-columns:repeat(4,1fr)}}
+.charcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:left;color:var(--text);padding:0;width:100%}
+.charcard:hover{border-color:var(--accent)}
+.charcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;background:#0a1a0e}
+.charcard .pad{padding:10px 12px}
+.charcard .nm{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--sand);line-height:1.1}
+.charcard .ac{font-size:12px;color:var(--accent);margin-top:1px}
+.charcard .tg{font-size:12px;color:var(--dim)}
+.charcard .fp{font-family:"IBM Plex Mono",Menlo,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin-top:6px}
+.dossier{grid-column:1/-1;background:var(--surface);border:1px solid var(--accent2);border-radius:16px;overflow:hidden}
+.dossier .dhead{position:relative}
+.dossier .dhead img{width:100%;max-height:52vh;object-fit:cover;object-position:top;display:block;background:#0a1a0e}
+.dossier .dscrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%, rgba(8,23,17,.92) 100%)}
+.dossier .dname{position:absolute;left:20px;bottom:14px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:36px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#fff;line-height:1}
+.dossier .dclose{position:absolute;top:12px;right:12px;z-index:2}
+.dossier .dbody{padding:18px 20px 20px}
+/* ---------- filming / locations ---------- */
+.mapwrap{position:relative;border:1px solid var(--border);border-radius:16px;height:320px;overflow:hidden;background:radial-gradient(ellipse at 40% 40%,#17301c,#050d06 75%)}
+.mapwrap img.mapimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--accent);border:2px solid #081711;color:var(--on-accent);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:2}
+.pin:hover,.pin.sel{background:#fff}
+.locgrid{display:grid;gap:12px}
+@media(min-width:768px){.locgrid{grid-template-columns:repeat(2,1fr)}}
+.loccard{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.loccard .limg{position:relative}
+.loccard .limg img{width:100%;height:176px;object-fit:cover;display:block;background:#0a1a0e}
+.numbadge{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);
+  font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.vispill{position:absolute;top:10px;right:10px;background:var(--accent2);color:#06231f;border-radius:999px;padding:3px 10px;
+  font-family:"IBM Plex Mono",Menlo,monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.loccard .pad{padding:12px 16px 16px}
+.loccard h3{font-size:24px;font-weight:600;letter-spacing:.03em;line-height:1.05}
+.played{color:var(--accent);font-size:13px;font-weight:600}
+.visitbox{background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.visitbox b{font-family:"IBM Plex Mono",Menlo,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);font-weight:600}
+.locactions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.beenhere{display:inline-flex;gap:8px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;color:var(--text);font-weight:600}
+.beenhere input{transform:scale(1.25);accent-color:var(--accent2)}
+.progress{height:8px;background:#050805;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent)}
+/* ---------- timeline / mysteries / quiz ---------- */
+.era{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:0 0 26px}
+.era h3{font-size:clamp(20px,3vw + 10px,24px);font-weight:600}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:12px 14px;margin:8px 0}
+.opt.correct{border-color:var(--good);background:#17301c}.opt.wrong{border-color:var(--bad);background:#331a17}
+.opt:disabled{cursor:default;opacity:.95}
+.rank-list{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.pcard img{width:100%;height:176px;object-fit:cover;display:block;background:#0a1a0e}
+.pcard .pad{padding:14px 16px}
+.pcard h3{font-size:20px;font-weight:600;letter-spacing:.03em}
+</style>
+</head>
+<body>
+<header class="dharma-header">
+  <div class="hd-in">
+    <div class="hd-row">
+      <div class="hd-logo" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 100 100"><g fill="none" stroke="#f5edd8" stroke-width="5"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30"/><polygon points="35,24 65,24 76,35 76,65 65,76 35,76 24,65 24,35"/></g><circle cx="50" cy="50" r="7" fill="#f5edd8"/></svg>
+      </div>
+      <div class="hd-word">
+        <div class="w1">DHARMA Initiative</div>
+        <div class="w2">Department of Heuristics and Research on Material Applications</div>
+      </div>
+      <div class="hd-numbers">4 8 15 16 23 42</div>
+    </div>
+    <nav id="nav" aria-label="LOST sections"></nav>
+  </div>
+  <div class="dharma-stripes"></div>
+</header>
+<main id="main"></main>
+<footer>
+  <div class="stripes"></div>
+  <div class="fin"><span>Namaste · Live together, die alone</span><span class="nums">4 8 15 16 23 42</span></div>
+</footer>
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.LOST_DATA;
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const paras = t => String(t||"").split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join("");
+const imgTag = (key,cls,alt)=> key ? `<img class="${cls||''}" src="media/${esc(key)}.${key==='oahu-map'?'png':'jpg'}" alt="${esc(alt||'')}" onerror="this.style.display='none'">` : "";
+const shead = (kick,title,intro)=>`<div class="shead"><div class="bar"></div><div><div class="kick">${esc(kick)}</div><h2>${esc(title)}</h2>${intro?`<div class="intro">${esc(intro)}</div>`:""}</div></div>`;
+const store = {
+  get(k,fb){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):fb; }catch(e){ return fb; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+// Seed visited on first run
+if(localStorage.getItem("lost_visited")===null) store.set("lost_visited", window.LOST_VISITED_SEED||[]);
+let visited = new Set(store.get("lost_visited",[]));
+let quizBest = store.get("lost_quiz_best",{});       // levelId -> {score,total,frac,rank,when}
+let quizHistory = store.get("lost_quiz_history",[]); // attempts
+function passedCount(){ return D.quiz.levels.filter(l=>{const b=quizBest[l.id]; return b && b.frac>=D.quiz.passMark;}).length; }
+function overallRank(){ const n=passedCount(); return D.quiz.rankLadder[Math.min(n, D.quiz.rankLadder.length-1)]; }
+function levelUnlocked(i){ if(i===0) return true; const p=D.quiz.levels[i-1]; const b=quizBest[p.id]; return !!(b && b.frac>=D.quiz.passMark); }
+function levelRank(level,frac){ let r=level.ranks[0]; for(const x of level.ranks){ if(frac>=x.min) r=x; } return r.title; }
+function sideStats(){ /* header carries no stats in the live design; kept as a no-op hook */ }
+
+const VIEWS = ["home","characters","timeline","island","mysteries","locations","episodes","quiz"];
+const LABELS = {home:"The Island",characters:"Characters",timeline:"Timeline",island:"Locations",mysteries:"Mysteries",locations:"Filming",episodes:"Episodes",quiz:"Quiz"};
+let view="home";
+function paintNav(){ $("#nav").innerHTML = VIEWS.map(v=>`<button data-v="${v}" class="${v===view?'active':''}" ${v===view?'aria-current="page"':''}>${LABELS[v]}</button>`).join(""); }
+function go(v){ view=v; paintNav(); render(); window.scrollTo(0,0); }
+paintNav();
+$("#nav").addEventListener("click",e=>{ const b=e.target.closest("button[data-v]"); if(!b) return; go(b.dataset.v); });
+function render(){ ({home:renderHome,episodes:renderEpisodes,characters:renderCharacters,timeline:renderTimeline,mysteries:renderMysteries,quiz:renderQuiz,island:renderIsland,locations:renderLocations})[view](); sideStats(); }
+
+/* ---------- HOME ---------- */
+let factIdx = Math.floor(Math.random()*(D.other.facts||[]).length);
+function renderHome(){
+  const f = (D.other.facts||[])[factIdx % (D.other.facts||[]).length] || {tag:"",text:""};
+  const stats = [["Seasons","6"],["Episodes","121"],["On air","2004–2010"],["Network","ABC"],["Filmed","O'ahu, Hawai'i"],["The crash","22 Sep 2004"]];
+  const why = [
+    ["It invented modern TV fandom","Weekly theories, freeze-frame analysis and the Lostpedia wiki turned watching into a collective investigation — the template every TV fandom since has followed."],
+    ["It made serial storytelling mainstream","A network drama that demanded you watch every week, in order, and rewarded you for it — paving the way for the prestige-TV era that followed."],
+    ["It was always about the people","For all the polar bears, smoke monsters and time travel, the show bet everything on character and connection — and that is why it still lands."]
+  ];
+  const stations = [
+    ["characters","jack","Characters","70 profiles & dossiers"],
+    ["timeline","blackrock","Timeline","Two thousand years, era by era"],
+    ["island","beachcamp","Locations","Places, stations & the map"],
+    ["mysteries","smoke","Mysteries & Facts","23 questions, answered"],
+    ["locations","mokuleia","Filming","26 real O'ahu locations"],
+    ["episodes","ep-pilot","Episodes","All 121, guided"],
+    ["quiz","hatch","The Quiz","11 levels to Protector"]
+  ];
+  $("#main").innerHTML = `
+  <section class="hero">
+    <div class="imgwrap">${imgTag("hero","","LOST island")}
+      <div class="grain"></div><div class="scrim"></div>
+      <div class="ovl">
+        <div class="kick">Oceanic Flight 815 · Sydney → Los Angeles</div>
+        <h1>LOST</h1>
+        <div class="nums">4 8 15 16 23 42</div>
+        <p class="intro">Oceanic Flight 815, the Hatch, the DHARMA Initiative and the long game between Jacob and the Man in Black — the complete companion: all 121 episodes, 70 characters, the full timeline, every mystery, an 11-level quiz, the Island map and the real O'ahu filming locations.</p>
+        <span class="pill">★ Karl's #1 show of all time</span>
+      </div>
+    </div>
+  </section>
+  ${shead("Flight manifest","The show at a glance")}
+  <div class="statgrid">${stats.map(s=>`<div class="stat"><div class="lab">${esc(s[0])}</div><div class="val">${esc(s[1])}</div></div>`).join("")}</div>
+  ${shead("The legacy","Why it mattered")}
+  <div class="whygrid">${why.map(w=>`<div class="why"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join("")}</div>
+  ${shead("Orientation","Choose your station")}
+  <div class="stgrid">
+    ${stations.map(s=>`<button class="stcard" data-go="${s[0]}">${imgTag(s[1],"",s[2])}<div class="pad"><div class="lab">${esc(s[2])}</div><div class="sub">${esc(s[3])}</div></div></button>`).join("")}
+    <div class="boarding"><div class="bh">Oceanic Airlines · Boarding pass</div><div class="bb"><div class="route">SYD → LAX</div><div class="det">Flight 815 · Gate 23 · Seat 42F</div><div class="bnums">4 8 15 16 23 42</div></div></div>
+  </div>
+  <div class="fact-banner"><div class="mmeta" style="color:var(--accent)">${esc(f.tag||"LOST fact")}</div><p style="margin:6px 0">${esc(f.text||"")}</p><button class="btn secondary" id="nextFact">Another fact</button></div>`;
+  $("#nextFact").onclick=()=>{ factIdx=(factIdx+1)%(D.other.facts.length||1); renderHome(); };
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+
+/* ---------- EPISODES ---------- */
+let epSeason="all", epQuery="";
+function epCard(g,extra){
+  return `<button class="epcard" data-ep="${esc(g.id)}"><span class="epimg">${imgTag(g.img,"",g.title)}${extra||""}</span><span class="epbody"><h3>${esc(g.title)}</h3><p class="mmeta" style="margin:6px 0 8px">S${g.season} · E${g.ep} · ${esc(g.airdate||"")} · Centric: ${esc(g.centric||"")}</p><p style="margin:0">${esc(g.why||"")}</p></span></button>`;
+}
+function renderEpisodes(detailId){
+  const guide=D.episodes.guide;
+  if(detailId){
+    const g=guide.find(x=>x.id===detailId); if(!g){ renderEpisodes(); return; }
+    $("#main").innerHTML=`<button class="btn secondary" id="back">&larr; All episodes</button>
+    <div style="margin-top:16px">${imgTag(g.img,"detail-hero",g.title)}</div>
+    <h1 style="margin-top:16px;font-size:clamp(27px,5.5vw + 8px,36px);font-weight:700;letter-spacing:.03em">S${g.season}E${String(g.ep).padStart(2,"0")} · ${esc(g.title)}</h1>
+    <p class="mmeta" style="margin:6px 0">${esc(g.airdate||"")} · Centric: ${esc(g.centric||"")} · ${esc(g.type||"")}</p>
+    <p class="meta">${esc(g.credits||"")}</p>
+    ${shead("Field notes","Facts")}
+    <ul class="clean">${(g.facts||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    ${shead("Orientation","Why it matters")}
+    <p>${esc(g.why||"")}</p>
+    ${shead("Classified","Spoiler")}
+    <button class="btn" id="spoilBtn">Reveal spoiler</button><div class="spoiler-gate hidden" id="spoil">${esc(g.spoiler||"")}</div>`;
+    $("#back").onclick=()=>renderEpisodes();
+    $("#spoilBtn").onclick=e=>{ $("#spoil").classList.remove("hidden"); e.target.remove(); };
+    sideStats(); return;
+  }
+  const ess = D.episodes.essentialEpisodes.slice().sort((a,b)=>a.rank-b.rank);
+  const essCards = ess.map(e=>{ const g=guide.find(x=>x.title===e.title) || guide.find(x=>x.title.startsWith(e.title+",")); if(!g) return "";
+    return `<button class="epcard" data-ep="${esc(g.id)}"><span class="epimg">${imgTag(e.img||g.img,"",g.title)}<span class="rankbadge">${e.rank}</span></span><span class="epbody"><h3>${esc(e.title)}</h3><p class="mmeta" style="margin:6px 0 8px">${esc(e.code||"")} · ${esc(e.airdate||"")} · Centric: ${esc(e.centric||"")}</p><p style="margin:0">${esc(e.why||"")}</p>${e.moment?`<p style="margin:8px 0 0"><b>The moment:</b> ${esc(e.moment)}</p>`:""}</span></button>`; }).join("");
+  const list=guide.filter(g=>(epSeason==="all"||g.season===Number(epSeason)) && (!epQuery || (g.title+" "+(g.centric||"")).toLowerCase().includes(epQuery)));
+  $("#main").innerHTML=`${shead("Episode guide","Episodes",`All ${guide.length} episodes. Filter by season, or search by title or centric character.`)}
+  ${shead("The essential seven","Top episodes")}
+  <div class="epstack">${essCards}</div>
+  ${shead("Full guide","Every episode")}
+  <div class="toolbar"><input type="search" id="eq" placeholder="Search title or centric character…" value="${esc(epQuery)}">
+  ${[1,2,3,4,5,6].map(s=>`<button class="chip ${String(s)===epSeason?'active':''}" data-s="${s}">Season ${s}</button>`).join("")}<button class="chip ${epSeason==='all'?'active':''}" data-s="all">All</button></div>
+  <p class="meta">${list.length} episode${list.length===1?"":"s"}</p>
+  <div class="epstack">${list.map(g=>epCard(g,`<span class="sechip">S${g.season} · E${g.ep}</span>`)).join("")}</div>`;
+  $("#eq").oninput=e=>{ epQuery=e.target.value.toLowerCase(); const pos=e.target.selectionStart; renderEpisodes(); const q=$("#eq"); q.focus(); q.setSelectionRange(pos,pos); };
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ epSeason=b.dataset.s; renderEpisodes(); });
+  document.querySelectorAll("[data-ep]").forEach(b=>b.onclick=()=>{ renderEpisodes(b.dataset.ep); window.scrollTo(0,0); });
+  sideStats();
+}
+
+/* ---------- CHARACTERS ---------- */
+let charQuery="", charOpen=null;
+function dossierHTML(c){
+  const d=c.detail||{};
+  const row=(k,v)=> v?`<dt>${esc(k)}</dt><dd>${Array.isArray(v)?v.map(esc).join("<br>"):esc(v)}</dd>`:"";
+  return `<div class="dossier">
+    <div class="dhead">${imgTag(c.photo&&c.photo.key,"",c.name)}<div class="dscrim"></div>
+      <button class="btn secondary dclose" data-close="1">Close ✕</button>
+      <div class="dname">${esc(c.name)}</div></div>
+    <div class="dbody">
+    <p class="lede">${esc(c.tagline||"")}</p>
+    ${c.quote?`<blockquote>&ldquo;${esc(c.quote)}&rdquo;</blockquote>`:""}
+    <dl class="kv">${row("Actor",c.actor)}${row("Full name",d.fullName)}${row("Aliases",d.aliases)}${row("Job",d.job)}${row("Candidate",d.candidate)}${row("Age",d.age)}${row("Section / seat",d.section||c.seat)}</dl>
+    <h3 style="font-size:20px;margin-top:18px">Arc</h3><p>${esc(c.arc||"")}</p>
+    <h3 style="font-size:20px;margin-top:18px">Backstory</h3><p>${esc(c.backstory||"")}</p>
+    <h3 style="font-size:20px;margin-top:18px">Fate</h3><p>${esc(c.fate||"")}</p>
+    ${d.beats&&d.beats.length?`<h3 style="font-size:20px;margin-top:18px">Season beats</h3><ul class="clean">${d.beats.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${d.relationships&&d.relationships.length?`<h3 style="font-size:20px;margin-top:18px">Relationships</h3><ul class="clean">${d.relationships.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${d.defining&&d.defining.length?`<h3 style="font-size:20px;margin-top:18px">Defining episodes</h3><p>${d.defining.map(esc).join(" · ")}</p>`:""}
+    ${d.items&&d.items.length?`<h3 style="font-size:20px;margin-top:18px">Signature items</h3><ul class="clean">${d.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${d.trivia?`<h3 style="font-size:20px;margin-top:18px">Trivia</h3><p>${esc(d.trivia)}</p>`:""}
+    ${c.phrases&&c.phrases.length?`<h3 style="font-size:20px;margin-top:18px">Phrases</h3>${c.phrases.map(p=>`<blockquote>&ldquo;${esc(p.text)}&rdquo;${p.context?`<div class="meta">${esc(p.context)}</div>`:""}</blockquote>`).join("")}`:""}
+    ${c.note?`<div class="panel"><b>Note</b><p>${esc(c.note)}</p></div>`:""}
+    </div></div>`;
+}
+function renderCharacters(){
+  const chars=D.characters.characters;
+  const list=chars.filter(c=>!charQuery || (c.name+" "+(c.actor||"")+" "+((c.detail||{}).fullName||"")).toLowerCase().includes(charQuery));
+  let cells="";
+  list.forEach(c=>{
+    cells+=`<button class="charcard" data-ch="${esc(c.id)}">${imgTag(c.photo&&c.photo.key,"",c.name)}<div class="pad"><div class="nm">${esc(c.name)}</div><div class="ac">${esc(c.actor||"")}</div><div class="tg">${esc(c.tagline||"")}</div><div class="fp">${charOpen===c.id?"Close profile ▴":"Full profile ▾"}</div></div></button>`;
+    if(charOpen===c.id) cells+=dossierHTML(c);
+  });
+  $("#main").innerHTML=`${shead("The castaways","Characters",`${chars.length} characters of the Island — one continuous scroll, as on the live Space. Select a card to open its full dossier in place.`)}
+  <div class="toolbar"><input type="search" id="cq" placeholder="Search characters or actors…" value="${esc(charQuery)}"></div>
+  <div class="chargrid">${cells}</div>`;
+  $("#cq").oninput=e=>{ charQuery=e.target.value.toLowerCase(); const pos=e.target.selectionStart; renderCharacters(); const q=$("#cq"); q.focus(); q.setSelectionRange(pos,pos); };
+  document.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{ const id=b.dataset.ch; charOpen = (charOpen===id? null : id); renderCharacters(); const d=$(".dossier"); if(d && charOpen) d.scrollIntoView({block:"nearest"}); });
+  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); charOpen=null; renderCharacters(); });
+  sideStats();
+}
+
+/* ---------- TIMELINE ---------- */
+function renderTimeline(){
+  const t=D.other.timeline;
+  $("#main").innerHTML=`${shead("The long game","Timeline","Two thousand years of the Island, era by era — plus the season-by-season guide.")}
+  ${(t.eras||[]).map(era=>`<div class="era"><h3>${esc(era.name)}</h3><p class="mmeta">${esc(era.span||"")}</p><p>${esc(era.intro||"")}</p>
+    ${(era.events||[]).map(ev=>`<div class="panel"><span class="badge orange">${esc(ev.when||"")}</span><h3 style="display:inline;font-size:20px">${esc(ev.title||"")}</h3><p>${esc(ev.text||"")}</p></div>`).join("")}</div>`).join("")}
+  ${shead("Previously on","Season guide")}
+  ${(t.seasons||[]).map(s=>`<div class="panel"><span class="badge orange">Season ${s.season}</span><span class="meta">${esc(s.years||"")} · ${esc(s.episodes||"")}</span><h3 style="font-size:20px;margin-top:6px">${esc(s.headline||"")}</h3><p>${esc(s.summary||"")}</p>${s.keyEpisodes&&s.keyEpisodes.length?`<p class="meta">Key episodes: ${s.keyEpisodes.map(esc).join(" · ")}</p>`:""}</div>`).join("")}`;
+  sideStats();
+}
+
+/* ---------- MYSTERIES ---------- */
+function renderMysteries(){
+  const ms=D.other.mysteries||[];
+  $("#main").innerHTML=`${shead("Questions","Mysteries",`${ms.length} of the Island's great questions — and what the show actually answered. Answers stay hidden until you reveal them.`)}
+  ${ms.map((m,i)=>`<div class="panel"><span class="badge orange">${esc(m.status||"")}</span>${m.featured?`<span class="badge">Featured</span>`:""}<h3 style="font-size:20px;margin-top:6px">${esc(m.title||m.question||"")}</h3>
+  ${m.question&&m.title?`<p><b>${esc(m.question)}</b></p>`:""}
+  <button class="btn" data-m="${i}">Reveal answer</button><div class="spoiler-gate hidden" id="m-${i}">${paras(m.answer||"")}${m.answeredIn?`<p class="meta">Answered in: ${esc(m.answeredIn)}</p>`:""}</div></div>`).join("")}`;
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ $("#m-"+b.dataset.m).classList.remove("hidden"); b.remove(); });
+  sideStats();
+}
+/* ---------- QUIZ ---------- */
+let quizState=null; // {levelIdx, qi, score, answered, picked}
+function renderQuiz(mode){
+  const levels=D.quiz.levels;
+  if(mode==="history"){
+    $("#main").innerHTML=`${shead("The Swan computer","Quiz History")}<button class="btn secondary" id="back">&larr; Quiz levels</button>
+    ${quizHistory.length? quizHistory.slice().reverse().map(h=>`<div class="panel"><span class="badge orange">${esc(h.levelName)}</span><span class="meta">${esc(h.when)}</span><p>Score <b>${h.score} / ${h.total}</b> (${Math.round(h.frac*100)}%) — ${esc(h.rank)} ${h.frac>=D.quiz.passMark?"· <b style='color:var(--good)'>Passed</b>":""}</p></div>`).join("") : `<p class="lede" style="margin-top:16px">No attempts yet. Pass a level at ${Math.round(D.quiz.passMark*100)}% or better to unlock the next.</p>`}`;
+    $("#back").onclick=()=>renderQuiz(); sideStats(); return;
+  }
+  if(quizState){
+    const lvl=levels[quizState.levelIdx], q=lvl.questions[quizState.qi];
+    if(quizState.qi>=lvl.questions.length){
+      const frac=lvl.questions.length? quizState.score/lvl.questions.length : 0;
+      const rank=levelRank(lvl,frac), passed=frac>=D.quiz.passMark;
+      $("#main").innerHTML=`${shead("Results",esc(lvl.name))}<div class="panel"><h3 style="font-size:24px">Score: ${quizState.score} / ${lvl.questions.length} (${Math.round(frac*100)}%)</h3>
+      <p>Rank earned: <b style="color:var(--accent)">${esc(rank)}</b></p><p>${passed?"Passed — the next level is unlocked.":"Not quite — you need "+Math.round(D.quiz.passMark*100)+"% to pass and unlock the next level."}</p>
+      <p class="meta">Your overall rank is now <b>${esc(overallRank())}</b> (${passedCount()} / ${levels.length} levels passed).</p>
+      <button class="btn" id="again">Play again</button> <button class="btn secondary" id="levels">Back to levels</button></div>`;
+      $("#again").onclick=()=>startQuiz(quizState.levelIdx);
+      $("#levels").onclick=()=>{ quizState=null; renderQuiz(); };
+      sideStats(); return;
+    }
+    $("#main").innerHTML=`<p class="mmeta"><button class="btn secondary" id="quit">&larr; Levels</button> &nbsp; ${esc(lvl.name)} · Question ${quizState.qi+1} of ${lvl.questions.length} · Score ${quizState.score}</p>
+    <div class="progress" style="margin:10px 0"><i style="width:${Math.round(quizState.qi/lvl.questions.length*100)}%"></i></div>
+    <div class="panel">${q.cat?`<span class="badge orange">${esc(q.cat)}</span>`:""}${q.img?imgTag(q.img,"detail-hero",q.q):""}<h3 style="font-size:clamp(20px,3vw + 10px,24px);margin-top:8px">${esc(q.q)}</h3>
+    ${(q.options||[]).map((o,i)=>{ let cls="opt"; if(quizState.answered){ if(i===q.answer) cls+=" correct"; else if(i===quizState.picked) cls+=" wrong"; } return `<button class="${cls}" data-o="${i}" ${quizState.answered?"disabled":""}>${esc(o)}</button>`; }).join("")}
+    ${quizState.answered?`<div class="spoiler-gate"><b>${quizState.picked===q.answer?"Correct.":"Not quite — the answer is: "+esc(q.options[q.answer])}</b><p>${esc(q.why||"")}</p><button class="btn" id="next">${quizState.qi+1>=lvl.questions.length?"See results":"Next question"}</button></div>`:""}
+    </div>`;
+    $("#quit").onclick=()=>{ quizState=null; renderQuiz(); };
+    document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{ quizState.picked=Number(b.dataset.o); quizState.answered=true; if(quizState.picked===q.answer) quizState.score++; renderQuiz("play"); });
+    const nx=$("#next"); if(nx) nx.onclick=()=>{ quizState.qi++; quizState.answered=false; quizState.picked=null; if(quizState.qi>=lvl.questions.length) finishQuiz(); renderQuiz("play"); };
+    sideStats(); return;
+  }
+  $("#main").innerHTML=`${shead("The Swan computer","Quiz",`Eleven levels up the ladder — pass at ${Math.round(D.quiz.passMark*100)}% to unlock the next. Your overall rank: ${esc(overallRank())} (${passedCount()} / ${levels.length} levels passed).`)}
+  <div class="toolbar"><button class="btn secondary" id="hist">History of attempts</button></div>
+  <div class="rank-list">${D.quiz.rankLadder.map((r,i)=>`<span class="badge" ${i===Math.min(passedCount(),D.quiz.rankLadder.length-1)?'style="background:var(--accent);color:var(--on-accent);border-color:var(--accent)"':""}>${esc(r)}</span>`).join("")}</div>
+  <div style="margin-top:18px">${levels.map((l,i)=>{ const un=levelUnlocked(i), b=quizBest[l.id]; return `<div class="panel"><span class="badge ${un?'orange':''}">${un?"Unlocked":"Locked"}</span><h3 style="display:inline;font-size:20px"> ${esc(l.name)}</h3><p>${esc(l.blurb||"")}</p><p class="meta">${l.questions.length} questions${b?` · Best: ${b.score}/${b.total} (${Math.round(b.frac*100)}%) — ${esc(b.rank)}`:""}</p><button class="btn" data-lvl="${i}" ${un?"":"disabled"}>${un?"Start level":"Pass the previous level to unlock"}</button></div>`; }).join("")}</div>`;
+  $("#hist").onclick=()=>renderQuiz("history");
+  document.querySelectorAll("[data-lvl]").forEach(b=>b.onclick=()=>startQuiz(Number(b.dataset.lvl)));
+  sideStats();
+}
+function startQuiz(i){ quizState={levelIdx:i,qi:0,score:0,answered:false,picked:null}; renderQuiz("play"); }
+function finishQuiz(){
+  const lvl=D.quiz.levels[quizState.levelIdx];
+  const frac=lvl.questions.length? quizState.score/lvl.questions.length:0;
+  const entry={levelId:lvl.id,levelName:lvl.name,score:quizState.score,total:lvl.questions.length,frac:frac,rank:levelRank(lvl,frac),when:new Date().toLocaleString("en-AU")};
+  quizHistory.push(entry); store.set("lost_quiz_history",quizHistory);
+  const prev=quizBest[lvl.id]; if(!prev || frac>prev.frac){ quizBest[lvl.id]=entry; store.set("lost_quiz_best",quizBest); }
+}
+
+/* ---------- LOCATIONS (The Island page) ---------- */
+let pinSel=null;
+function renderIsland(){
+  const o=D.other;
+  const pin = pinSel? (o.islandMap.pins||[]).find(p=>p.id===pinSel):null;
+  $("#main").innerHTML=`${shead("Orientation file","The Island","Its places, its DHARMA stations, its regions — and the map that ties them together.")}
+  ${shead("Cartography","Island map")}
+  <div class="mapwrap"><img class="mapimg" src="media/oahu-map.png" alt="Island map" onerror="this.style.display='none'">
+  ${(o.islandMap.pins||[]).map((p,i)=>`<button class="pin ${pinSel===p.id?'sel':''}" style="left:${p.x}%;top:${p.y}%" data-pin="${esc(p.id)}" title="${esc(p.name)}">${i+1}</button>`).join("")}</div>
+  ${pin?`<div class="panel"><h3 style="font-size:20px">${esc(pin.name)}</h3><p>${esc(pin.blurb||"")}</p>${(pin.events||[]).map(ev=>`<p><span class="badge orange">${esc(ev.when||"")}</span> <span class="meta">${esc(ev.ref||"")}</span><br>${esc(ev.text||"")}</p>`).join("")}</div>`:`<p class="meta">Select a numbered pin to see what happened there.</p>`}
+  ${shead("Survey","Places")}
+  <div class="grid wide">${(o.places||[]).map(p=>`<div class="pcard">${imgTag(p.img,"",p.name)}<div class="pad"><div class="mmeta" style="color:var(--accent)">${esc(p.code||"")}</div><h3>${esc(p.name)}</h3><p>${esc(p.what||"")}</p><p class="meta"><b>Who:</b> ${esc(p.who||"")}</p><p>${esc(p.events||"")}</p></div></div>`).join("")}</div>
+  ${shead("Orientation films","DHARMA stations")}
+  <div class="grid wide">${(o.stations||[]).map(s=>`<div class="pcard"><div class="pad"><div class="mmeta" style="color:var(--accent)">${esc(s.code||"")}</div><h3>${esc(s.name)}</h3><p><b>Purpose:</b> ${esc(s.purpose||"")}</p><p><b>Orientation:</b> ${esc(s.orientation||"")}</p><p><b>What happened:</b> ${esc(s.happened||"")}</p></div></div>`).join("")}</div>
+  ${shead("Survey","Regions")}
+  <div class="grid wide">${(o.regions||[]).map(r=>`<div class="pcard">${imgTag(r.img,"",r.name)}<div class="pad"><h3>${esc(r.name)}</h3><p>${esc(r.text||"")}</p></div></div>`).join("")}</div>`;
+  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{ pinSel=b.dataset.pin; renderIsland(); });
+  sideStats();
+}
+
+/* ---------- FILMING LOCATIONS ---------- */
+let locGroup="all";
+function locCard(l,idx){
+  const isV=visited.has(l.id);
+  return `<div class="loccard"><div class="limg">${imgTag(l.img,"",l.name)}<span class="numbadge">${idx+1}</span>${isV?`<span class="vispill">Visited</span>`:""}</div>
+  <div class="pad"><h3>${esc(l.name)}</h3><p class="meta">${esc(l.area||"")} · ${esc(l.address||"")}</p>
+  <p class="played">Played: ${esc(l.played||"")}</p><p style="color:var(--dim)">${esc(l.text||"")}</p>
+  <div class="visitbox"><b>Visiting · </b>${esc(l.visit||"")}</div>
+  <div class="locactions"><label class="beenhere"><input type="checkbox" data-vis="${esc(l.id)}" ${isV?"checked":""}> I've been here</label>
+  <a href="https://maps.apple.com/?q=${l.lat},${l.lng}" target="_blank" rel="noopener">Open in maps →</a></div></div></div>`;
+}
+function renderLocations(){
+  const L=D.locations;
+  const pct=L.locations.length? Math.round(visited.size/L.locations.length*100):0;
+  let body="";
+  if(locGroup==="doubles"){
+    body=`<div class="locgrid">${(L.doubles||[]).map(x=>`<div class="loccard"><div class="limg">${imgTag(x.img,"",x.place)}</div><div class="pad"><h3>${esc(x.place)}</h3><p class="played">Played by: ${esc(x.playedBy||"")}</p><p style="color:var(--dim)">${esc(x.text||"")}</p></div></div>`).join("")}</div>`;
+  } else if(locGroup==="notes"){
+    body=(L.productionNotes||[]).map(n=>`<div class="panel">${imgTag(n.img,"detail-hero",n.title)}<h3 style="font-size:20px;margin-top:10px">${esc(n.title||"")}</h3>${paras(n.text||"")}</div>`).join("");
+  } else {
+    const list=L.locations.filter(l=>locGroup==="all"||l.group===locGroup);
+    body=`<div class="mapwrap" style="margin-bottom:14px"><img class="mapimg" src="media/oahu-map.png" alt="O'ahu filming map" onerror="this.style.display='none'"></div>
+    <p class="meta">${list.length} locations · ${visited.size} visited</p>
+    <div class="locgrid">${list.map(l=>locCard(l, L.locations.indexOf(l))).join("")}</div>
+    ${shead("Stand-ins","Doubles for the world")}
+    <div class="locgrid">${(L.doubles||[]).map(x=>`<div class="loccard"><div class="limg">${imgTag(x.img,"",x.place)}</div><div class="pad"><h3>${esc(x.place)}</h3><p class="played">Played by: ${esc(x.playedBy||"")}</p><p style="color:var(--dim)">${esc(x.text||"")}</p></div></div>`).join("")}</div>
+    ${shead("From the set","Production notes")}
+    ${(L.productionNotes||[]).map(n=>`<div class="panel"><h3 style="font-size:20px">${esc(n.title||"")}</h3>${paras(n.text||"")}</div>`).join("")}`;
+  }
+  $("#main").innerHTML=`${shead("On location","Filming Locations",`The real O'ahu behind the Island. Tick off the ones you've visited — your ticks are saved on this Mac and start from the ${(window.LOST_VISITED_SEED||[]).length} already recorded. This whole page is one continuous scroll, as on the live Space.`)}
+  <div class="panel" style="margin-top:0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="mmeta">Visited progress</span><span class="mmeta" style="color:var(--accent)">${visited.size} / ${L.locations.length} · ${pct}%</span></div>
+  <div class="progress" style="margin-top:8px"><i style="width:${pct}%"></i></div></div>
+  <div class="toolbar">${(L.groups||[]).map(g=>`<button class="chip ${locGroup===g.id?'active':''}" data-g="${esc(g.id)}">${esc(g.label)}</button>`).join("")}</div>${body}`;
+  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ locGroup=b.dataset.g; renderLocations(); window.scrollTo(0,0); });
+  document.querySelectorAll("[data-vis]").forEach(cb=>cb.onchange=()=>{ if(cb.checked) visited.add(cb.dataset.vis); else visited.delete(cb.dataset.vis); store.set("lost_visited",[...visited]); const y=window.scrollY; renderLocations(); window.scrollTo(0,y); });
+  sideStats();
+}
+
+render();
+</script>
+</body>
+</html>
